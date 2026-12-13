@@ -35,13 +35,16 @@ export default function ImpactChart({ result, sellSizeUsd, impactPct }: Props) {
       <div className="chart-frame" role="img" aria-label={`Estimated price impact chart. Horizontal axis is sell size in US dollars on a logarithmic scale. Vertical axis is price impact in percent. ${summary}`}>
         <ResponsiveContainer width="100%" height={270}>
           <ComposedChart data={points} margin={{ top: 12, right: 18, bottom: 18, left: 4 }}>
-            <CartesianGrid vertical={false} stroke="#e6e3dc" />
-            <XAxis dataKey="sellSizeUsd" type="number" scale="log" domain={["dataMin", "dataMax"]} tickFormatter={(value: number) => compactUsd(value)} tick={{ fill: "#62625e", fontSize: 11 }} axisLine={{ stroke: "#bdbab2" }} tickLine={{ stroke: "#bdbab2" }} allowDataOverflow />
-            <YAxis type="number" domain={[0, yCeiling]} ticks={yTicks} tickFormatter={(value: number) => `${value}%`} tick={{ fill: "#62625e", fontSize: 11 }} axisLine={false} tickLine={false} width={56} />
-            <Tooltip formatter={(value) => [`${Number(value).toFixed(1)}%`, "Execution shortfall"]} labelFormatter={(value) => `Sell size: ${usd(Number(value))}`} contentStyle={{ border: "1px solid #d9d6cf", borderRadius: 2, background: "#fffefa", fontSize: 12 }} />
-            {thresholds.map((threshold) => <ReferenceLine key={threshold.label} y={threshold.valuePct} stroke="#777871" strokeDasharray="4 4" label={{ value: `${pct(threshold.valuePct)} · ${threshold.label.replace(/^\d+%\s*/, "")}`, position: "insideTopRight", fill: "#555550", fontSize: 10 }} />)}
-            <ReferenceLine x={sellSizeUsd} stroke="#252622" strokeDasharray="3 3" label={{ value: "Selected size", position: "insideTopLeft", fill: "#252622", fontSize: 10 }} />
-            <Line type="monotone" dataKey="impactPct" name="Execution shortfall" stroke="#30312d" strokeWidth={2} dot={{ r: 3 }} activeDot={{ r: 4, fill: "#30312d" }} isAnimationActive={false} />
+            <CartesianGrid vertical={false} stroke="#eee5dc" />
+            <XAxis dataKey="sellSizeUsd" type="number" scale="log" domain={["dataMin", "dataMax"]} tickFormatter={(value: number) => compactUsd(value)} tick={{ fill: "#6b605b", fontSize: 11 }} axisLine={{ stroke: "#d7cbc2" }} tickLine={{ stroke: "#d7cbc2" }} allowDataOverflow />
+            <YAxis type="number" domain={[0, yCeiling]} ticks={yTicks} tickFormatter={(value: number) => `${value}%`} tick={{ fill: "#6b605b", fontSize: 11 }} axisLine={false} tickLine={false} width={56} />
+            <Tooltip formatter={(value) => [`${Number(value).toFixed(1)}%`, "Execution shortfall"]} labelFormatter={(value) => `Sell size: ${usd(Number(value))}`} contentStyle={{ border: "1px solid #e7ded8", borderRadius: 2, background: "#ffffff", fontSize: 12 }} />
+            {thresholds.map((threshold) => {
+              const color = threshold.valuePct >= 10 ? "#a6221b" : "#725500";
+              return <ReferenceLine key={threshold.label} y={threshold.valuePct} stroke={color} strokeDasharray="4 4" label={{ value: `${pct(threshold.valuePct)} · ${threshold.label.replace(/^\d+%\s*/, "")}`, position: "insideTopRight", fill: color, fontSize: 10 }} />;
+            })}
+            <ReferenceLine x={sellSizeUsd} stroke="#b3261e" strokeDasharray="3 3" label={{ value: "Selected size", position: "insideTopLeft", fill: "#941f18", fontSize: 10 }} />
+            <Line type="monotone" dataKey="impactPct" name="Execution shortfall" stroke="#b3261e" strokeWidth={2} dot={{ r: 3, fill: "#b3261e" }} activeDot={{ r: 4, fill: "#941f18" }} isAnimationActive={false} />
           </ComposedChart>
         </ResponsiveContainer>
       </div>

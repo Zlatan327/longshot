@@ -7,19 +7,23 @@ Calm, sectioned, quiet. The product should read like a well-edited documentation
 
 | CSS variable | Value | Use |
 | --- | --- | --- |
-| `--paper` | `#f7f6f2` | Warm off-white page background |
-| `--surface` | `#fffefa` | Inputs and neutral content surfaces |
-| `--ink` | `#242521` | Primary text |
-| `--muted` | `#686963` | Secondary copy and captions |
-| `--line` | `#dcdad3` | Hairline rules and separators |
-| `--accent` | `#2b6255` | Primary action and links only |
-| `--focus` | `#1f5146` | Visible keyboard focus outline |
-| `--risk-clear` | `#286244` | Clear risk status, always paired with text |
-| `--risk-caution` | `#725a0e` | Caution risk status, always paired with text |
-| `--risk-critical` | `#9e3831` | Critical risk status, always paired with text |
-| `--risk-unknown` | `#595b56` | Unknown risk status, always paired with text |
+| `--paper` | `#fbf7ef` | Natural warm-cream page background |
+| `--surface` | `#fffdf9` | Soft-white inputs and neutral content surfaces |
+| `--hero-surface` | `#fff5e4` | Pale cream-yellow hero background |
+| `--ink` | `#281e1b` | Primary text |
+| `--muted` | `#6b605b` | Secondary copy and captions |
+| `--line` | `#e7ded8` | Warm hairline rules and separators |
+| `--accent` | `#b3261e` | Deep-red primary action and links |
+| `--focus` | `#941f18` | Visible keyboard focus outline |
+| `--yellow` | `#efc64c` | Restrained highlight and sample/caution emphasis |
+| `--yellow-soft` | `#fff2c9` | Pale-yellow sample and caution surfaces |
+| `--red-soft` | `#f8e8e5` | Pale-red critical, error and action-hover surfaces |
+| `--risk-clear` | `#4c5750` | Neutral clear risk status, always paired with text |
+| `--risk-caution` | `#725500` | Dark-yellow caution status, always paired with text |
+| `--risk-critical` | `#a6221b` | Red critical status, always paired with text |
+| `--risk-unknown` | `#59534f` | Unknown risk status, always paired with text |
 
-Red, yellow, and green are reserved for text-labeled risk statuses. Errors, sample notices and loading states use neutral colors. Do not add extra accent colors.
+Use a natural warm-cream page background, soft-white content surfaces and a pale cream-yellow hero. Deep red is reserved for primary actions and critical states; yellow is used sparingly for sample notices, cautions and highlighted data. Pale red is limited to errors and critical cues. Keep clear and unknown statuses neutral. Pair every status color with a text label and preserve readable contrast.
 
 ## Typography
 Editorial serif headlines: Newsreader, with Georgia and serif fallbacks. Inter is used for all other interface text, with system sans-serif fallbacks. DM Mono or system monospace is reserved for mints, hashes and tabular financial figures. Fixed type scale: hero 42px desktop / 34px mobile; page title 34px; section title 21px; body 14–16px; caption 11–13px. Use weight, line-height and whitespace for hierarchy. Figures use tabular numerals. Fonts are bundled locally; do not hotlink font files.
@@ -41,7 +45,7 @@ Coverage and source lists are plain text/table links, not logos or cards. The fo
 Frame the Home hero with two fine vertical rails, horizontal hairlines and small square intersection handles. On desktop add quiet hatched side cells; on phones keep only the two rails. Hatching is a small, static rule texture, the sole exception to the no-gradient visual rule; no smooth gradients, glow or drop shadows. The skyline sits in the lower hero band, bounded by hairlines.
 
 ## Banned
-No stock photography, video, hotlinked media, glow, neon crypto styling, glassmorphism, dark mode, emoji, avatars, testimonials, fake aggregate claims, lorem ipsum, decorative icons on every row, animated counters, confetti, unnecessary tooltips, multiple accents, heavy card shadows, or dashboard widgets. No animation library, extra icon library or token build pipeline. The blueprint hatch texture is the only authorized patterned background.
+No stock photography, video, hotlinked media, glow, neon crypto styling, glassmorphism, dark mode, emoji, avatars, testimonials, fake aggregate claims, lorem ipsum, decorative icons on every row, animated counters, confetti, unnecessary tooltips, extra accent colors beyond the red/yellow palette, heavy card shadows, or dashboard widgets. No animation library, extra icon library or token build pipeline. The blueprint hatch texture is the only authorized patterned background.
 
 ## Copy rules
 Use short, plain, specific sentences. Avoid hype words such as “powerful,” “seamless,” “supercharge,” “unlock,” “AI-powered” and “revolutionary.” Never say “safe” or “guaranteed.” Verdicts are pool-health reads, not advice. Every verdict carries exactly: “Doesn't detect linked-wallet clusters, dev selling, paid promotion or MEV. A Go is a pool-health read, not a safety certificate.”
