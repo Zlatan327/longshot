@@ -1,0 +1,17 @@
+{
+  "generatedAt": "2026-12-13T22:51:37.139Z",
+  "pages": [
+    {
+      "route": "/",
+      "violations": [],
+      "passes": 31,
+      "incomplete": 1
+    },
+    {
+      "route": "/check",
+      "violations": [],
+      "passes": 30,
+      "incomplete": 2
+    }
+  ]
+}

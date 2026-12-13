@@ -1,0 +1,21 @@
+# Local environment and secrets
+.env*
+!.env.example
+!.env.*.example
+
+# Dependencies and generated build output
+node_modules/
+dist/
+coverage/
+
+# Local API/cache artifacts (never commit live response data)
+.api-cache/
+api-cache/
+.cache/
+.cache-data/
+*.api-cache
+*.api-cache.json
+
+# Tool and OS files
+.DS_Store
+*.log
