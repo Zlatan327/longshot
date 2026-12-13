@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    { "source": "/check", "destination": "/index.html" },
+    { "source": "/method", "destination": "/index.html" },
+    { "source": "/review", "destination": "/index.html" },
+    { "source": "/replay", "destination": "/index.html" }
+  ]
+}
