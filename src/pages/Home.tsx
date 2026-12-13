@@ -10,7 +10,7 @@ const COVERAGE = [
   ["Thin liquidity", "Backend-dependent", "The $5,000 floor and shortfall thresholds apply only to a live result from a configured source."],
   ["Concentrated supply", "Limited", "Top-10 holder concentration is a live-only signal; linked-wallet clusters are not detected."],
   ["High volume relative to liquidity", "Limited", "The 24-hour volume rule is a live-only heuristic, not proof of wash trading."],
-  ["Brand-new pool", "Replay rule", "A synthetic Replay Wait rule uses pool age; a live result requires backend data."],
+  ["Brand-new pool", "Replay rule", "Replay Wait uses pool age; evaluating a live result requires backend data."],
   ["Liquidity pulled after entry", "Not detected", "A later check cannot guarantee an exit or prevent a fast rug."],
   ["Copycat tokens", "Not evaluated", "No name/symbol-collision rule is claimed as operational."],
   ["Fake swap links", "Not evaluated", "Longshot does not inspect or certify third-party swap links."],
@@ -128,8 +128,8 @@ export default function Home() {
           <div className="faq-list">
             <details><summary>Is this advice?</summary><p>No. Longshot provides pool-health reads, not advice. A Go is not a safety certificate, and exits are not guaranteed to fill.</p></details>
             <details><summary>Does it need my wallet?</summary><p>No. It is read-only. There is no wallet connection, account or transaction signing.</p></details>
-            <details><summary>What does Go mean?</summary><p>On a live result from a configured backend, Go means only that the listed live rules did not flag a condition. Sample verdicts are invented fixtures. It does not rule out linked-wallet clusters, dev selling, paid promotion or MEV.</p></details>
-            <details><summary>How is it computed?</summary><p>The fixture curve estimates execution shortfall with a reserve approximation and an assumed fee; it is not a quote. Replay uses synthetic fixtures only. <a href="/method">Read the Method page</a>.</p></details>
+            <details><summary>What does Go mean?</summary><p>On a live result from a configured backend, Go means only that the listed live rules did not flag a condition. Sample verdicts are examples, not live results. It does not rule out linked-wallet clusters, dev selling, paid promotion or MEV.</p></details>
+            <details><summary>How is it computed?</summary><p>The sample curve estimates execution shortfall with a reserve approximation and an assumed fee; it is not a quote. Replay is currently shown with SAMPLE data. <a href="/method">Read the Method page</a>.</p></details>
           </div>
         </section>
         <footer className="site-footer home-footer">

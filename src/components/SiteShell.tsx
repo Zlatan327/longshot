@@ -3,8 +3,8 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 const NAV_ITEMS = [
   { label: "Home", href: "/", key: "home" },
   { label: "Check", href: "/check", key: "check" },
-  { label: "Review", key: "review", disabled: true },
-  { label: "Replay", key: "replay", disabled: true },
+  { label: "Review", href: "/review", key: "review" },
+  { label: "Replay", href: "/replay", key: "replay" },
   { label: "Method", href: "/method", key: "method" },
 ] as const;
 

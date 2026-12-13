@@ -4,7 +4,8 @@ import { SiteShell } from "./components/SiteShell";
 const Home = lazy(() => import("./pages/Home"));
 const CheckPage = lazy(() => import("./pages/CheckPage"));
 const Method = lazy(() => import("./pages/Method"));
-const NotBuilt = lazy(() => import("./pages/NotBuilt"));
+const Review = lazy(() => import("./pages/Review"));
+const ReplayPage = lazy(() => import("./pages/Replay"));
 
 function currentRoute() {
   const normalized = window.location.pathname.replace(/\/+$/, "") || "/";
@@ -22,9 +23,9 @@ export default function App() {
     : route === "method"
       ? <Method />
       : route === "replay"
-        ? <NotBuilt name="Replay" />
+      ? <ReplayPage />
         : route === "review"
-          ? <NotBuilt name="Review" />
+          ? <Review />
           : <Home />;
 
   return <SiteShell active={route}><Suspense fallback={<main id="main-content" className="route-loading" role="status">Opening page…</main>}>{content}</Suspense></SiteShell>;

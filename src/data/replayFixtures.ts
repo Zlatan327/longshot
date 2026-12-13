@@ -2,8 +2,8 @@ import type { Replay, VerdictLabel } from "../types";
 
 /** Static demo data only. All fixture-backed consumers must expose the Sample label. */
 const syntheticGrades: VerdictLabel[] = [
-  "go", "go_small", "wait", "skip", "go_small", "go", "skip", "wait",
-  "go", "wait", "go_small", "skip", "go", "go_small", "wait", "skip",
+  "go", "wait", "wait", "skip", "wait", "go", "skip", "wait",
+  "go", "wait", "wait", "skip", "go", "wait", "wait", "skip",
 ];
 
 export const SAMPLE_REPLAY: Replay = {
@@ -14,6 +14,9 @@ export const SAMPLE_REPLAY: Replay = {
   delayMinutes: 5,
   frictionPct: 3,
   horizonHours: 24,
+  traderAFixedStakePct: 10,
+  traderBStopLossPct: 30,
+  traderBTakePrincipalMultiple: 2,
   curve: [],
   scatter: [
     { callId: "synthetic-fixture-001", publishedMultiple: 2.2, followerRealisticMultiple: 1.5, outcome: "included", grade: syntheticGrades[0] },
@@ -48,5 +51,5 @@ export const SAMPLE_REPLAY: Replay = {
   },
   includedCount: 14,
   excludedCount: 2,
-  assumptionsCaption: "Synthetic fixtures only; these values are not observed calls or a factual backtest. Five-minute entry delay, 24-hour horizon and 3% assumed round-trip friction.",
+  assumptionsCaption: "Sample values only; these are not observed calls or a factual backtest. Five-minute entry delay, 24-hour horizon and 3% assumed round-trip friction.",
 };

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T22:51:37.139Z",
+  "generatedAt": "2026-12-13T23:42:56.245Z",
   "pages": [
     {
       "route": "/",
@@ -12,6 +12,24 @@
       "violations": [],
       "passes": 30,
       "incomplete": 2
+    },
+    {
+      "route": "/method",
+      "violations": [],
+      "passes": 23,
+      "incomplete": 0
+    },
+    {
+      "route": "/review",
+      "violations": [],
+      "passes": 26,
+      "incomplete": 0
+    },
+    {
+      "route": "/replay",
+      "violations": [],
+      "passes": 25,
+      "incomplete": 0
     }
   ]
 }

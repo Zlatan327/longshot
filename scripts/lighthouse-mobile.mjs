@@ -19,8 +19,8 @@ async function waitForServer() {
 try {
   await waitForServer();
   mkdirSync("reports", { recursive: true });
-  for (const [route, name] of [["/", "home"], ["/check", "check"]]) {
-    const output = `reports/lighthouse-pass5-${name}-mobile.json`;
+  for (const [route, name] of [["/", "home"], ["/check", "check"], ["/method", "method"], ["/review", "review"], ["/replay", "replay"]]) {
+    const output = `reports/lighthouse-final-${name}-mobile.json`;
     const result = spawnSync("pnpm", ["exec", "lighthouse", `${base}${route}`, `--chrome-path=${process.env.CHROME_PATH || "/usr/bin/chromium"}`, "--chrome-flags=--no-sandbox --headless --disable-dev-shm-usage", "--form-factor=mobile", "--throttling-method=simulate", "--only-categories=performance,accessibility,best-practices", "--output=json", `--output-path=${output}`, "--quiet"], { encoding: "utf8", timeout: 180000 });
     if (result.status !== 0) throw new Error(`Lighthouse failed for ${route}: ${result.stderr || result.stdout}`);
     const report = JSON.parse(readFileSync(output, "utf8"));

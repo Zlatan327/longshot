@@ -24,7 +24,7 @@ try {
   await waitForServer();
   browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || "/usr/bin/chromium", headless: true, args: ["--no-sandbox", "--disable-dev-shm-usage"] });
   const report = { generatedAt: new Date().toISOString(), pages: [] };
-  for (const route of ["/", "/check"]) {
+  for (const route of ["/", "/check", "/method", "/review", "/replay"]) {
     const context = await browser.newContext({ viewport: { width: 1365, height: 900 } });
     const page = await context.newPage();
     await page.goto(`${base}${route}`, { waitUntil: "networkidle" });

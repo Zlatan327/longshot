@@ -30,7 +30,7 @@ Use a 4px base spacing unit and multiples: 4, 8, 12, 16, 24, 32, 48, 64px. Main 
 ## Section anatomy
 Sections have a title, then one plain sentence stating the takeaway, then the content. Separate sections with whitespace and hairline rules, never heavy cards or shadows. Show the answer first; put methods, assumptions and raw numbers behind a collapsed native disclosure. Fixture-backed content has a visible `SAMPLE DATA` banner and a small `Sample` tag at each applicable section. Keep copy independent of the data source wherever practical.
 
-Home order is fixed: framed hero and live Check input; four numbered one-line How it works steps separated by hairlines; evidence and skyline; coverage table; linked data sources; four FAQ disclosures; footer. Home and Method use the same sticky navigation shell. Mobile navigation is a slide-in drawer using CSS transitions only; Review and Replay remain visible but disabled with the text `Not built yet`.
+Home order is fixed: framed hero and Check input; four numbered one-line How it works steps separated by hairlines; evidence and skyline; coverage table; linked data sources; four FAQ disclosures; footer. Home, Check, Review, Replay and Method use the same sticky navigation shell. Mobile navigation is a slide-in drawer using CSS transitions only; all five routes are active.
 
 Coverage and source lists are plain text/table links, not logos or cards. The footer carries CoinGecko attribution, SmugCalls/CC0 credit and the disclaimer: “Pool-health reads, not advice; the replay is a simulation.”
 

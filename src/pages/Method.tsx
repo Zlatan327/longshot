@@ -58,7 +58,7 @@ export default function Method() {
             <li>Trader A buys a fixed share of the starting bankroll on every included call and holds to the horizon.</li>
             <li>Replay verdicts are assigned after the fact using fixed thresholds locked before outcomes are examined: Go, Wait, or Skip only. There is no threshold tuning against the observed outcomes.</li>
             <li>The thresholds and rule code remain frozen through the 24-hour test horizon; no tuning is allowed during that outcome window.</li>
-            <li>Trader B follows that verdict, removes principal at the take-profit level and exits on the stated stop rule. No rollover option is exposed.</li>
+            <li>Trader B follows that verdict, removes principal at the take-profit level and exits on the stated stop rule.</li>
             <li>Trader B uses only inputs available at the call time. Current liquidity, current top holders and today’s quote are excluded from historical decisions to avoid looking ahead.</li>
             <li>Assumed friction is applied per play. A stop may fill below its trigger when the next minute candle opens lower. “Plays survived” ends when the bankroll falls below a quarter of its starting amount.</li>
           </ul>

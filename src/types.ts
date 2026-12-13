@@ -104,7 +104,6 @@ export interface ReplayCurvePoint {
   timestamp: string;
   traderABankrollUsd: number;
   traderBBankrollUsd: number;
-  traderBRolloverBankrollUsd?: number;
 }
 
 export type ReplayScatterPoint = {
@@ -152,6 +151,9 @@ export interface Replay {
   delayMinutes: number;
   frictionPct: number;
   horizonHours: number;
+  traderAFixedStakePct: number;
+  traderBStopLossPct: number;
+  traderBTakePrincipalMultiple: number;
   curve: ReplayCurvePoint[];
   scatter: ReplayScatterPoint[];
   receipts: ReplayReceipt[];

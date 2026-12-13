@@ -22,7 +22,7 @@ pnpm typecheck
 pnpm test
 pnpm build
 pnpm test:axe          # separate accessibility check; not part of build
-pnpm lighthouse:mobile # mobile Lighthouse run on Home and Check
+pnpm lighthouse:mobile # mobile Lighthouse run on all five routes
 ```
 
 ## How CoinGecko API is used
@@ -35,12 +35,12 @@ The current frontend is read-only: it does not connect a wallet, sign a message,
 
 ## Screenshots
 
-The following screenshots show the current Check, Home and Method interfaces at desktop and 375px widths. Fixture content is explicitly marked in the app.
+These refreshed screenshots show the current routes at desktop and 375px widths. Fixture content is explicitly marked in the app.
 
-![Home at desktop width](screenshots/pass-5-home-desktop.png)
+![Home at desktop width](screenshots/pass5-home-desktop.png)
 
-![Home at 375px](screenshots/pass-5-home-mobile-375.png)
+![Check at desktop width](screenshots/pass2-check-desktop.png)
 
-![Check verdict card at desktop width](screenshots/pass-2-verdict-card-desktop.png)
+![Review at desktop width](screenshots/pass3-review-desktop.png)
 
-![Method at 375px](screenshots/pass-5-method-mobile-375.png)
+![Replay at 375px](screenshots/pass4-replay-mobile-375.png)
