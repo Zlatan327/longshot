@@ -34,14 +34,14 @@ export class CheckTimeoutError extends Error {
 
 export function getSampleCheck(): CheckResult {
   const liquidity = SAMPLE_CHECK.sellability.currentPoolLiquidityUsd ?? 0;
-  const quoteReserveUsd = liquidity / 2;
   const sellSizeUsd = SAMPLE_CHECK.sellability.sellSizeUsd;
-  const priceImpactPct = (sellSizeUsd / (quoteReserveUsd + sellSizeUsd)) * 100;
+  const impactCurve = computeImpactCurve(liquidity, SAMPLE_CHECK.sellability.impactSizesUsd);
+  const priceImpactPct = impactCurve.find((point) => point.sellSizeUsd === sellSizeUsd)?.impactPct ?? 0;
   return {
     ...SAMPLE_CHECK,
     sellability: {
       ...SAMPLE_CHECK.sellability,
-      impactCurve: computeImpactCurve(liquidity, SAMPLE_CHECK.sellability.impactSizesUsd),
+      impactCurve,
       priceImpactPct,
       amountOutUsd: sellSizeUsd * (1 - priceImpactPct / 100),
     },

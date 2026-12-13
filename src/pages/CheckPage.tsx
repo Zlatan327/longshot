@@ -243,10 +243,10 @@ export default function CheckPage() {
             {isChecking ? <StateMessage state="loading" emptyText="" /> : error && !displayResult ? <StateMessage state="error" error={error} emptyText="" /> : !displayResult ? <StateMessage state="empty" emptyText="No risk data is available for this mint." /> : displayResult.risk.state === "loading" ? <StateMessage state="loading" emptyText="" /> : displayResult.risk.state === "empty" ? <StateMessage state="empty" emptyText="No risk fields were returned." /> : displayResult.risk.state === "error" ? <StateMessage state="error" error={displayResult.risk.sourceNote} emptyText="" /> : <><RiskList flags={displayResult.risk.flags} /><p className="field-help">{displayResult.risk.sourceNote}</p></>}
           </Section>
 
-          <Section id="sellability" title="Sellability" takeaway="A quote at one chip helps show what an exit might look like at the current pool state." sample={sample}>
+          <Section id="sellability" title="Sellability" takeaway="Execution shortfall is the share of mid-price value lost on the sale, not the post-trade price move." sample={sample}>
             {isChecking ? <StateMessage state="loading" emptyText="" /> : error && !displayResult ? <StateMessage state="error" error={error} emptyText="" /> : !displayResult ? <StateMessage state="empty" emptyText="No sellability data is available for this mint." /> : displayResult.sellability.state === "loading" ? <StateMessage state="loading" emptyText="" /> : displayResult.sellability.state === "empty" ? <StateMessage state="empty" emptyText="No quote data was returned." /> : displayResult.sellability.state === "error" ? <StateMessage state="error" error={displayResult.sellability.note} emptyText="" /> : displayResult.sellability.state === "unavailable" ? <div className="quote-unavailable" role="status"><span className="risk-tone risk-tone--unknown">Quote unavailable</span><p>{displayResult.sellability.note}</p></div> : displayResult.sellability.state === "no_route" ? <div className="quote-unavailable" role="status"><span className="risk-tone risk-tone--critical">No route found</span><p>{displayResult.sellability.note}</p></div> : <>
               <div className="quote-topline">
-                <div><span className="metric-label">Today's quote</span><strong className="quote-status"><span className={`risk-tone ${isHighImpact ? "risk-tone--caution" : "risk-tone--clear"}`}>{formatQuoteStatus(isHighImpact ? "high_impact" : displayResult.sellability.state)}</span></strong></div>
+                <div><span className="metric-label">{sample ? "Sample estimate" : "Current quote"}</span><strong className="quote-status"><span className={`risk-tone ${isHighImpact ? "risk-tone--caution" : "risk-tone--clear"}`}>{formatQuoteStatus(isHighImpact ? "high_impact" : displayResult.sellability.state)}</span></strong></div>
                 <label className="size-input-label" htmlFor="sell-size">Sell size (USD)
                   <input id="sell-size" type="number" min={displayResult.sellability.impactCurve[0]?.sellSizeUsd ?? 0} step="any" value={sellSizeUsd} disabled={displayResult.source !== "fixture"} onChange={(event) => { const value = Number(event.target.value); if (value > 0) setSellSizeUsd(value); }} onBlur={() => { writePermalink(mint, bankrollUsd); if (displayResult.source !== "fixture") void submitCheck(mint, bankrollUsd, sellSizeUsd); }} />
                 </label>
@@ -254,14 +254,14 @@ export default function CheckPage() {
               <div className="quote-metrics">
                 <div><span className="metric-label">Amount out</span><strong>{quoteAmountOut === undefined ? "Quote unavailable" : usd(quoteAmountOut)}</strong></div>
                 <div><span className="metric-label">Naive mark-to-market</span><strong>{usd(sellSizeUsd)}</strong></div>
-                <div><span className="metric-label">Price impact</span><strong>{pct(selectedImpact)}</strong></div>
+                <div><span className="metric-label">Execution shortfall</span><strong>{pct(selectedImpact)}</strong></div>
                 <div><span className="metric-label">Current pool liquidity</span><strong>{displayResult.sellability.currentPoolLiquidityUsd === undefined ? "Not returned" : usd(displayResult.sellability.currentPoolLiquidityUsd)}</strong></div>
               </div>
               <p className="quote-note">{displayResult.sellability.note} {sample ? "The adjusted size and amount out are derived from this sample curve, not a live quote." : "Pool liquidity is current, not historical."}</p>
               {displayResult.sellability.impactCurve.length > 0 && <DeferredImpactChart result={displayResult} sellSizeUsd={sellSizeUsd} impactPct={selectedImpact} />}
               <details className="method-details">
                 <summary>How this is computed</summary>
-                <p>The sample estimates impact from its supplied sell-size curve and derives amount out from the selected size. The real backend should provide today's Jupiter sell quote. Current pool liquidity is not historical liquidity, and constant-product estimates are weak for concentrated-liquidity pools and bonding curves.</p>
+                <p>The sample estimates execution shortfall from a reserve-based curve and an assumed fee of about 1%; it is not a quote. Pump.fun curve tokens use virtual quote reserves, while PumpSwap pools use effective quote reserves. The real backend should provide today's Jupiter sell quote. Current liquidity is not historical liquidity, and the simple-pool approximation is weak for concentrated-liquidity pools and bonding curves.</p>
               </details>
             </>}
           </Section>

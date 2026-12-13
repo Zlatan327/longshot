@@ -4,16 +4,16 @@ import { SAMPLE_REPLAY } from "../data/replayFixtures";
 import { EXAMPLE_MINT } from "../data/fixtures";
 
 const COVERAGE = [
-  ["Mint or freeze authority", "Yes", "Reads the mint and freeze authority fields."],
-  ["Honeypot / unable to sell", "Mostly", "Checks a Jupiter sell quote at chip size; no route or high impact is a Skip, not a true sell simulation."],
-  ["Token-2022 extensions", "Mostly", "Reads transfer-hook, permanent-delegate and fee flags."],
-  ["Thin liquidity", "Yes", "Applies a liquidity floor and sell-impact check."],
-  ["Concentrated supply", "Partly", "Top-holder concentration is a signal; linked-wallet clusters are not visible."],
-  ["Wash-traded volume", "Partly", "Volume-to-liquidity is a heuristic, not proof."],
-  ["Brand-new pool", "Yes", "A young pool can produce a Wait read."],
-  ["Liquidity pulled after entry", "Partly", "A later re-check cannot beat a fast rug."],
-  ["Copycat tokens", "Partly", "Name and symbol collisions are a limited signal."],
-  ["Fake swap links", "Yes", "Only the official Jupiter domain is linked."],
+  ["Mint or freeze authority", "Backend-dependent", "A configured data source must return these fields; the example status is only a fixture."],
+  ["Honeypot / unable to sell", "Backend-dependent", "A configured backend may return a Jupiter sell route; a quote is not a guarantee or full sell simulation."],
+  ["Token-2022 extensions", "Backend-dependent", "A backend must provide extension and fee fields before these rules can be evaluated."],
+  ["Thin liquidity", "Backend-dependent", "The $5,000 floor and shortfall thresholds apply only to a live result from a configured source."],
+  ["Concentrated supply", "Limited", "Top-10 holder concentration is a live-only signal; linked-wallet clusters are not detected."],
+  ["High volume relative to liquidity", "Limited", "The 24-hour volume rule is a live-only heuristic, not proof of wash trading."],
+  ["Brand-new pool", "Replay rule", "A synthetic Replay Wait rule uses pool age; a live result requires backend data."],
+  ["Liquidity pulled after entry", "Not detected", "A later check cannot guarantee an exit or prevent a fast rug."],
+  ["Copycat tokens", "Not evaluated", "No name/symbol-collision rule is claimed as operational."],
+  ["Fake swap links", "Not evaluated", "Longshot does not inspect or certify third-party swap links."],
   ["Dev selling, paid promotion, sandwiching and MEV", "No", "These need wallet-level tracking or MEV modeling."],
 ];
 
@@ -115,10 +115,10 @@ export default function Home() {
           <div className="section-heading-row"><h2 id="sources-title">Where the data comes from</h2></div>
           <p className="section-takeaway">Each source has a specific job; the sample skyline above is a fixture, not a live result.</p>
           <ul className="source-list">
-            <li><a href="https://docs.coingecko.com/reference/introduction" target="_blank" rel="noreferrer">CoinGecko API</a><span>Pool data, minute candles and token information.</span></li>
+            <li><a href="https://docs.coingecko.com/reference/introduction" target="_blank" rel="noreferrer">CoinGecko API</a><span>Backend source intended for pool data, minute candles and token information; not called directly by this frontend.</span></li>
             <li><a href="https://smugcalls.com/data.html" target="_blank" rel="noreferrer">SmugCalls dataset (CC0)</a><span>Public call record with entry and post-call peak fields.</span></li>
-            <li><a href="https://dev.jup.ag/docs/swap/v1/get-quote" target="_blank" rel="noreferrer">Jupiter quotes</a><span>Current sell-route and quote check.</span></li>
-            <li><a href="https://spl.solana.com/memo" target="_blank" rel="noreferrer">Solana Memo program</a><span>Memo instructions can record a verdict hash when an attestation service is connected.</span></li>
+            <li><a href="https://dev.jup.ag/docs/swap/v1/get-quote" target="_blank" rel="noreferrer">Jupiter quotes</a><span>A configured backend could return a current sell-route quote; no quote is made for the fixture.</span></li>
+            <li><a href="https://spl.solana.com/memo" target="_blank" rel="noreferrer">Solana Memo program</a><span>A possible format for future attestation; this frontend does not submit Memo instructions.</span></li>
           </ul>
         </section>
 
@@ -128,8 +128,8 @@ export default function Home() {
           <div className="faq-list">
             <details><summary>Is this advice?</summary><p>No. Longshot provides pool-health reads, not advice. A Go is not a safety certificate, and exits are not guaranteed to fill.</p></details>
             <details><summary>Does it need my wallet?</summary><p>No. It is read-only. There is no wallet connection, account or transaction signing.</p></details>
-            <details><summary>What does Go mean?</summary><p>Go means the listed checks pass without a flagged condition. It does not rule out linked-wallet clusters, dev selling, paid promotion or MEV.</p></details>
-            <details><summary>How is it computed?</summary><p>Current sell impact is estimated from pool liquidity; position size is capped against that liquidity. Replay uses delayed CoinGecko prices and explicit simulation assumptions. <a href="/method">Read the Method page</a>.</p></details>
+            <details><summary>What does Go mean?</summary><p>On a live result from a configured backend, Go means only that the listed live rules did not flag a condition. Sample verdicts are invented fixtures. It does not rule out linked-wallet clusters, dev selling, paid promotion or MEV.</p></details>
+            <details><summary>How is it computed?</summary><p>The fixture curve estimates execution shortfall with a reserve approximation and an assumed fee; it is not a quote. Replay uses synthetic fixtures only. <a href="/method">Read the Method page</a>.</p></details>
           </div>
         </section>
         <footer className="site-footer home-footer">
