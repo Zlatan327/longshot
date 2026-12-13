@@ -25,7 +25,7 @@ export function CallSkyline({ data, sample = true }: { data: Replay; sample?: bo
   const titleId = useId();
   const points = data.scatter;
   const caption = `${points.length} calls shown · ${data.windowStart.slice(0, 10)} to ${data.windowEnd.slice(0, 10)} · ${data.delayMinutes}-minute delay · ${data.frictionPct}% assumed friction. Replay is a simulation.`;
-  const summary = points.map((point, index) => `Call ${index + 1}: published peak ${formatMultiple(point.publishedMultiple)}, follower-realistic ${formatMultiple(point.followerRealisticMultiple)}, grade ${point.grade}, ${point.outcome}.`).join(" ");
+  const summary = points.map((point, index) => `Call ${index + 1}: published peak ${formatMultiple(point.publishedMultiple)}, follower-realistic ${formatMultiple(point.followerRealisticMultiple)}, grade ${point.grade ? point.grade : "no data"}, ${point.outcome}.`).join(" ");
 
   return (
     <figure className="call-skyline" aria-labelledby={titleId}>
@@ -47,6 +47,7 @@ export function CallSkyline({ data, sample = true }: { data: Replay; sample?: bo
               <div className="skyline-group" key={point.callId} title={`Call ${index + 1}: ${formatMultiple(point.publishedMultiple)} published; ${formatMultiple(point.followerRealisticMultiple)} follower-realistic`}>
                 <span className="skyline-bar skyline-bar--published" style={barStyle(point.publishedMultiple)} />
                 <span className="skyline-bar skyline-bar--follower" style={barStyle(point.followerRealisticMultiple)} />
+                {(point.publishedMultiple > SCALE_MAX || point.followerRealisticMultiple > SCALE_MAX) && <span className="skyline-overflow" aria-label="Above 30×">above 30×</span>}
               </div>
             ))}
           </div>
@@ -61,7 +62,7 @@ export function CallSkyline({ data, sample = true }: { data: Replay; sample?: bo
           <table>
             <caption>Replay fixture — published and follower-realistic multiples</caption>
             <thead><tr><th scope="col">Call</th><th scope="col">Published peak (×)</th><th scope="col">Follower-realistic (×)</th><th scope="col">Grade</th><th scope="col">Replay status</th></tr></thead>
-            <tbody>{points.map((point, index) => <tr key={point.callId}><th scope="row">{index + 1}</th><td>{formatMultiple(point.publishedMultiple)}</td><td>{formatMultiple(point.followerRealisticMultiple)}</td><td>{point.grade}</td><td>{point.outcome}</td></tr>)}</tbody>
+            <tbody>{points.map((point, index) => <tr key={point.callId}><th scope="row">{index + 1}</th><td>{formatMultiple(point.publishedMultiple)}</td><td>{formatMultiple(point.followerRealisticMultiple)}</td><td>{point.grade ?? "no data"}</td><td>{point.outcome}</td></tr>)}</tbody>
           </table>
         </div>
       </details>

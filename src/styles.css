@@ -340,6 +340,7 @@ h1 { font-weight: 500; letter-spacing: -0.04em; }
 .skyline-bar { position: absolute; display: block; top: var(--bar-top); height: var(--bar-height); width: 3px; min-height: 1px; animation: skyline-settle 620ms cubic-bezier(.18,.65,.3,1) both; transform-origin: center bottom; }
 .skyline-bar--published { left: calc(50% - 4px); background: #73746e; opacity: 0.55; }
 .skyline-bar--follower { left: calc(50% + 1px); background: var(--ink); }
+.skyline-overflow { position: absolute; top: 0; left: 50%; z-index: 1; width: max-content; transform: translateX(-50%); color: #4d4e48; font-size: 7px; line-height: 1; white-space: nowrap; }
 .skyline-group:nth-child(2) .skyline-bar { animation-delay: 16ms; }
 .skyline-group:nth-child(3) .skyline-bar { animation-delay: 32ms; }
 .skyline-group:nth-child(4) .skyline-bar { animation-delay: 48ms; }

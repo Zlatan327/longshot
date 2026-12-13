@@ -107,13 +107,19 @@ export interface ReplayCurvePoint {
   traderBRolloverBankrollUsd?: number;
 }
 
-export interface ReplayScatterPoint {
+export type ReplayScatterPoint = {
   callId: string;
   publishedMultiple: number;
   followerRealisticMultiple: number;
+  outcome: "included";
   grade: VerdictLabel;
-  outcome: "included" | "excluded";
-}
+} | {
+  callId: string;
+  publishedMultiple: number;
+  followerRealisticMultiple: number;
+  outcome: "excluded";
+  grade?: VerdictLabel;
+};
 
 export interface ReplayReceipt {
   callId: string;
@@ -132,6 +138,8 @@ export interface ReplayTiles {
   traderBMaxDrawdownPct: number;
   traderAPlaysSurvived: number;
   traderBPlaysSurvived: number;
+  traderAMissedForLackOfCash: number;
+  traderBMissedForLackOfCash: number;
   callsIncluded: number;
   callsExcluded: number;
 }
@@ -144,7 +152,6 @@ export interface Replay {
   delayMinutes: number;
   frictionPct: number;
   horizonHours: number;
-  rolloverEnabled: boolean;
   curve: ReplayCurvePoint[];
   scatter: ReplayScatterPoint[];
   receipts: ReplayReceipt[];
